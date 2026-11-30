@@ -1,3 +1,4 @@
+import AgeZipFlow from "./src/components/AgeZipFlow";
 import AttributedLink from "./src/components/AttributedLink";
 
 export default function Home() {
@@ -8,6 +9,8 @@ export default function Home() {
             <AttributedLink href="/compare" className="btn btn-primary">
                 Compare my options
             </AttributedLink>
+
+            <AgeZipFlow />
         </main>
     );
 }

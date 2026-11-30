@@ -31,3 +31,7 @@
 
 ### AI Usage
 - I paired with Claude. I typed the code, questioned and changed things, and verified by running the helper against test URLs and checking link addresses on hover.
+
+### Testing
+- For testing, you can use the following URL to show that the app tracks all 3 params (`utm_source`, `utm_campaign`, and `click_id`)
+- /landing?utm_source=google&utm_campaign=fall&click_id=abc123

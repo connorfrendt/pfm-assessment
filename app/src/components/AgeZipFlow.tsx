@@ -4,6 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { pickAttribution } from "@/app/src/lib/attribution";
 import { track } from "@/app/src/lib/track";
+import { mockSubmit } from "../lib/mockSubmit";
 
 const AGE_RANGES = ["35-44", "45-54", "55-65"] as const;
 
@@ -34,15 +35,31 @@ export default function AgeZipFlow() {
         return null;
     }
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
+        if(inFlight.current || !ageRange) return;
+
         const error = validateZip(zip);
         if(error) {
             setZipError(error);
             return;
         }
         setZipError(null);
-        setStatus("success"); // temporary, replaced by the mock submit next
+
+        inFlight.current = true;
+        setStatus("submitting");
+
+        try {
+            await mockSubmit({ age_range: ageRange, zip, attribution });
+            setStatus("success");
+            track("comparison_started", { age_range: ageRange, ...attribution });
+        }
+        catch {
+            setStatus("error");
+        }
+        finally {
+            inFlight.current = false;
+        }
     }
 
     return (
@@ -97,11 +114,21 @@ export default function AgeZipFlow() {
                             {zipError}
                         </p>
                     )}
+                    {status === "error" && (
+                        <p role="alert" className="mt-4 text-danger">
+                            Something went wrong on our end. Your answers are saved, so you can try again.
+                        </p>
+                    )}
                     <div className="mt-6 flex flex-wrap gap-3">
                         <button type="submit" className="btn btn-primary" disabled={status === "submitting"}>
-                            Compare my options
+                            {status === "submitting" ? "Checking..." : status === "error" ? "Try again" : "Compare my options"}
                         </button>
-                        <button type="button" className="btn btn-secondary" onClick={() => setStep("age")}>
+                        <button
+                            type="button"
+                            className="btn btn-secondary"
+                            disabled={status === "submitting"}
+                            onClick={() => setStep("age")}
+                        >
                             Change age
                         </button>
                     </div>

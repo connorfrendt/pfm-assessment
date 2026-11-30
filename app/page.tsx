@@ -1,7 +1,13 @@
+import AttributedLink from "./src/components/AttributedLink";
+
 export default function Home() {
     return (
-        <div className="bg-danger text-white">
-            Hello World
-        </div>
+        <main className="p-8">
+            Hello World!
+
+            <AttributedLink href="/compare" className="btn btn-primary">
+                Compare my options
+            </AttributedLink>
+        </main>
     );
 }

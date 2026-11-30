@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
-@theme inline {
-  --color-background: #FBF8F3;
-  --color-ink: #0B1F3A;
-  --color-accent: #0F766E;
-  --color-tint: #E6F4F1;
-  --color-muted: #5B6475;
-  --color-danger: #B42318;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-5 py-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-accent/90;
+  }
+  .btn-secondary {
+    @apply border-2 border-accent bg-transparent text-accent hover:bg-tint;
+  }
 }

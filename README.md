@@ -1,7 +1,13 @@
 ## Setup and run instructions
 - 
 ## Task 1: conversion hypothesis (three changes, the friction each fixes, expected effect, how you'd test it, one downstream quality metric)
-- 
+- Three Changes:
+    - Can change age freely, with previous choice kept
+        - Friction: Currently (on AAC) there is no way to change your age once you select and submit it, which can be frustrating if someone else wants to do it for themselves
+    - Able to easily navigate to any page you want/need to
+        - Friction: Currently it seems impossible to go back to https://allianceautocoverage.com/age-1 once you navigate away from it and to the home page
+    - Explanation of why we are asking for personal information
+        - Friction: Customers don't have any explanation of why this website needs to have personal information, which can create distrust
 ## Task 2: two ideas adapted from Corgi or Lemonade, and how the homepage and landing page serve different visitors
 - 
 ## Verification Notes
@@ -35,3 +41,6 @@
 ### Testing
 - For testing, you can use the following URL to show that the app tracks all 3 params (`utm_source`, `utm_campaign`, and `click_id`)
 - /landing?utm_source=google&utm_campaign=fall&click_id=abc123
+
+### TIME
+1.5 hours so far on Task 1

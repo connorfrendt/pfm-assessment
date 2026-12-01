@@ -27,6 +27,7 @@
 - 00000 fails once, then succeeds on retry
 - Events carry the age range and attribution, never the ZIP
 - Events log to the console through one `track()` function
+- 
 
 ### Attribution
 - Params travel in the URL through one allow-listed helper and one shared link component
@@ -43,4 +44,4 @@
 - /landing?utm_source=google&utm_campaign=fall&click_id=abc123
 
 ### TIME
-1.5 hours so far on Task 1
+2 hours, 5 minutes so far on Task 1

@@ -4,16 +4,24 @@
 - Three Changes:
     - Can change age freely, with previous choice kept
         - Friction: Currently (on AAC) there is no way to change your age once you select and submit it, which can be frustrating if someone else wants to do it for themselves
+        - Expect Effect: Better UX because you aren't forced into one age group and not able to change it.
     - Able to easily navigate to any page you want/need to
         - Friction: Currently it seems impossible to go back to https://allianceautocoverage.com/age-1 once you navigate away from it and to the home page
+        - Expected Effect: Less frustration and better UX because if there was a page you wanted to go back to, you can, regardless of which step you might be on.
     - Explanation of why we are asking for personal information
         - Friction: Customers don't have any explanation of why this website needs to have personal information, which can create distrust
+        - Expected Effect: More trust between company and client, because they know exactly why they are providing potentially sensitive information
+
+- How I would test it: an A/B test of the original page against mine.  I would split the ad traffic 50/50 at random, run it long enough to get a good and reliable sample size
+
 ## Task 2: two ideas adapted from Corgi or Lemonade, and how the homepage and landing page serve different visitors
 - 
 ## Verification Notes
 - 
 ## How to trigger the mock error
-- 
+- Enter the ZIP code `00000` - this will error out the first time, and then if you try that ZIP code again, it will succeed.
+- You can use this test URL
+    - `/landing?utm_source=google&utm_campaign=fall&click_id=abc123`
 ## AI usage and verification
 - 
 ## Time spent
@@ -21,7 +29,7 @@
 ## Known Limitations and next steps
 - 
 ## Additional notes and decisions
-- 
+
 ### Decisions so far
 - Three age ranges (35-44, 45-54, 55-65) to match the 35-65 audience (outside ages are a known limitation)
 - 00000 fails once, then succeeds on retry

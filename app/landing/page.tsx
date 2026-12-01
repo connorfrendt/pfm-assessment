@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import AttributedLink from "@/app/src/components/AttributedLink";
 import AgeZipFlow from "@/app/src/components/AgeZipFlow";
 import FaqList from "@/app/src/components/FaqList";
+import SiteHeader from "@/app/src/components/SiteHeader";
 
 const STEPS = [
     { title: "Share two details", body: "Tell us your age range and ZIP code. Rates vary by both." },

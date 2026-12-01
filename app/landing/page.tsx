@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import AttributedLink from "@/app/src/components/AttributedLink";
 import AgeZipFlow from "@/app/src/components/AgeZipFlow";
 import FaqList from "@/app/src/components/FaqList";
-import SiteHeader from "@/app/src/components/SiteHeader";
+import StepList from "../src/components/StepList";
 
 const STEPS = [
     { title: "Share two details", body: "Tell us your age range and ZIP code. Rates vary by both." },
@@ -59,17 +59,7 @@ export default function LandingPage() {
 
                 <section aria-labelledby="next-heading" className="mt-16">
                     <h2 id="next-heading" className="text-2xl font-bold sm:text-3xl">What happens next</h2>
-                    <ol className="mt-6 grid gap-4 sm:grid-cols-3">
-                        {STEPS.map((step, i) => (
-                            <li key={step.title} className="rounded-2xl bg-white p-5 ring-1 ring-ink/10">
-                                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-tint font-bold text-accent">
-                                    {i + 1}
-                                </span>
-                                <h3 className="mt-3 text-lg font-semibold">{step.title}</h3>
-                                <p className="mt-1 text-muted">{step.body}</p>
-                            </li>
-                        ))}
-                    </ol>
+                    <StepList steps={STEPS} />
                 </section>
 
                 <section aria-labelledby="faq-heading" className="mt-16 max-w-2xl">

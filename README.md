@@ -15,7 +15,11 @@
 - How I would test it: an A/B test of the original page against mine.  I would split the ad traffic 50/50 at random, run it long enough to get a good and reliable sample size
 
 ## Task 2: two ideas adapted from Corgi or Lemonade, and how the homepage and landing page serve different visitors
-- 
+- I adapted the big hero from Lemonade and Corgi, with minimal noise, a clear header, and a CTA. Nothing else is competing for attention
+- I saw on Corgi that there was a single phrase in the headline that was set apart in contrasting color.  Someone is who wary about buying insurance scans things quickly, and the highlighted word tells them what ClearLane is about before they read anything else.
+- How the home page and landing page differ:
+    - Home page is for more general information and questions
+    - Landing page is when someone clicks on an ad or wants to start comparing different insurance policies
 ## Verification Notes
 - 
 ## How to trigger the mock error
@@ -25,7 +29,9 @@
 ## AI usage and verification
 - 
 ## Time spent
-- 
+- Task 1: 2.5 hours
+- Task 2: 2.5 hours
+- Task 3: 
 ## Known Limitations and next steps
 - 
 ## Additional notes and decisions

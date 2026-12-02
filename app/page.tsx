@@ -85,36 +85,34 @@ export default function Home() {
         <>
             <SiteHeader />
             <main className="mx-auto max-w-5xl px-5 py-10 sm:py-16">
-                <section className="grid items-center gap-10 md:grid-cols-2">
-                    <div>
-                        <h1 className="text-4xl font-bold leading-tight sm:text-5xl">
-                            Car insurance shopping, made clearer
-                        </h1>
-                        <p className="mt-4 text-lg text-muted">
-                            ClearLane helps you explore your options so you can compare with confidence.
-                            We&apos;re a comparison and referral service. We don&apos;t issue policies.
-                        </p>
-                        <div className="mt-8 flex flex-wrap gap-3">
-                            <AttributedLink href="/landing" className="btn btn-primary">
-                                Compare my options
-                            </AttributedLink>
-                            <a href="#how-it-works" className="btn btn-secondary">
-                                See how it works
-                            </a>
-                        </div>
+                <section className="text-center">
+                    <h1 className="mx-auto max-w-3xl text-5xl font-bold leading-tight sm:text-6xl">
+                        Car insurance shopping, made <span className="text-accent">clearer</span>
+                    </h1>
+                    <p className="mx-auto mt-5 max-w-xl text-lg text-muted">
+                        Explore your options and compare with confidence.
+                    </p>
+                    <div className="mt-8">
+                        <AttributedLink href="/landing" className="btn btn-primary">
+                            Compare my options
+                        </AttributedLink>
                     </div>
+                    <p className="mt-4 text-sm text-muted">
+                        ClearLane is a comparison and referral service, not an insurer.
+                    </p>
 
                     <svg
-                        viewBox="0 0 400 300"
+                        viewBox="0 0 800 260"
                         role="img"
                         aria-label="A road leading toward the horizon under a rising sun"
-                        className="h-auto w-full rounded-2xl"
+                        className="mt-12 h-auto w-full rounded-2xl"
                     >
-                        <rect width="400" height="300" className="fill-tint" />
-                        <circle cx="200" cy="130" r="46" className="fill-background" />
-                        <path d="M0 170 Q100 130 200 165 T400 160 V300 H0 Z" className="fill-accent/30" />
-                        <path d="M170 165 L230 165 L330 300 L70 300 Z" className="fill-ink" />
-                        <path d="M200 170 L200 300" strokeWidth="6" strokeDasharray="14 14" className="stroke-background" />
+                        <rect width="800" height="260" className="fill-tint" />
+                        <circle cx="400" cy="120" r="56" className="fill-background" />
+                        <path d="M0 150 Q200 100 400 140 T800 130 V260 H0 Z" className="fill-accent/30" />
+                        <path d="M0 175 Q250 150 450 175 T800 165 V260 H0 Z" className="fill-accent/50" />
+                        <path d="M370 165 L430 165 L560 260 L240 260 Z" className="fill-ink" />
+                        <path d="M400 170 L400 260" strokeWidth="6" strokeDasharray="14 14" className="stroke-background" />
                     </svg>
                 </section>
 

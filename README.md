@@ -9,7 +9,9 @@ npm run dev
 # or a production check:
 npm run build && npm run start
 ```
+
 Node version used: **20.19.0**
+
 
 | Page | Route |
 | --- | --- |
@@ -88,6 +90,8 @@ How I verified: I ran the param helper against test URLs, checked link addresses
 - Verification and README: 15 minutes
 - **Total: 6 hours, 15 minutes**
 
+This is about 15 minutes over the 6-hour limit. The extra time went to the README and final checks.
+
 ## Known limitations and next steps
 
 **Limitations**
@@ -108,7 +112,7 @@ How I verified: I ran the param helper against test URLs, checked link addresses
 - A full-bleed hero illustration, and privacy and terms pages.
 - For mobile (and possibly desktop), put in a button that lets users scroll all the way back up to the top in one click, rather than needing to scroll up manually.
 - Smooth open and close transitions on the accordion.
-- For mobile, I'd like to either have the mobile header (when it's dropped down) to not push the content down, but rather hover over it, or better yet, make the mobile dropdown its own page that comes into view (either from the a side or from the top)
+- On mobile, I'd rather the dropdown menu overlay the content instead of pushing it down, or open as its own full screen sliding in from the side or top.
 
 ## Design decisions
 

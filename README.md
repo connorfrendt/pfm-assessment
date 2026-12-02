@@ -1,61 +1,118 @@
+# ClearLane Auto: Power Fox Media Frontend Take-Home
+
 ## Setup and run instructions
-- 
-## Task 1: conversion hypothesis (three changes, the friction each fixes, expected effect, how you'd test it, one downstream quality metric)
-- Three Changes:
-    - Can change age freely, with previous choice kept
-        - Friction: Currently (on AAC) there is no way to change your age once you select and submit it, which can be frustrating if someone else wants to do it for themselves
-        - Expect Effect: Better UX because you aren't forced into one age group and not able to change it.
-    - Able to easily navigate to any page you want/need to
-        - Friction: Currently it seems impossible to go back to https://allianceautocoverage.com/age-1 once you navigate away from it and to the home page
-        - Expected Effect: Less frustration and better UX because if there was a page you wanted to go back to, you can, regardless of which step you might be on.
-    - Explanation of why we are asking for personal information
-        - Friction: Customers don't have any explanation of why this website needs to have personal information, which can create distrust
-        - Expected Effect: More trust between company and client, because they know exactly why they are providing potentially sensitive information
 
-- How I would test it: an A/B test of the original page against mine.  I would split the ad traffic 50/50 at random, run it long enough to get a good and reliable sample size
+```bash
+npm install
+npm run dev
+# http://localhost:3000
+# or a production check:
+npm run build && npm run start
+```
+Node version used: **20.19.0**
 
-## Task 2: two ideas adapted from Corgi or Lemonade, and how the homepage and landing page serve different visitors
-- I adapted the big hero from Lemonade and Corgi, with minimal noise, a clear header, and a CTA. Nothing else is competing for attention
-- I saw on Corgi that there was a single phrase in the headline that was set apart in contrasting color.  Someone is who wary about buying insurance scans things quickly, and the highlighted word tells them what ClearLane is about before they read anything else.
-- How the home page and landing page differ:
-    - Home page is for more general information and questions
-    - Landing page is when someone clicks on an ad or wants to start comparing different insurance policies
-## Verification Notes
-- 
+| Page | Route |
+| --- | --- |
+| Homepage (Task 2) | `/` |
+| Campaign landing page (Task 1) | `/landing` |
+| Blog article (Task 3) | `/blog/what-affects-your-car-insurance-rate` |
+
+Test URL with all three campaign params:
+`/landing?utm_source=google&utm_campaign=fall&click_id=abc123`
+
+Screenshots are in `screenshots/` (mobile for all three pages, desktop for the homepage and landing page).
+
+## Task 1: conversion hypothesis
+
+Primary metric: successful comparison starts divided by campaign landing-page visits.
+
+I looked at the reference page (allianceautocoverage.com/age-1) on Nov 30, 2026 and here are the pieces of friction that I found.
+
+**Three changes**
+
+1. **Change the age freely, with the previous choice kept.**
+   - Friction: on the reference page, I couldn't find a way to change my age after selecting it and continuing. That's frustrating after a mis-tap, or when someone is shopping for another driver.
+   - Expected effect: Fewer visitors abandon after a wrong selection, which should raise the share who reach a successful comparison start.
+2. **A clear way back to the rest of the site.**
+   - Friction: I didn't find a way back to the age page once I'd moved to the reference site's home page.
+   - Expected effect: Visitors who aren't ready can explore and return, and a visitor who is ready always has the next step in view. This should reduce exits at the first step.
+3. **Explain why we ask for age and ZIP.**
+   - Friction: I didn't see an explanation next to the age or ZIP question on the reference page. A wary visitor may not know why the information is needed.
+   - Expected effect: More trust at the ZIP step, so fewer visitors abandon there.
+
+**How I would test it:** an A/B test of the reference-style page against this variation. Randomly split the same ad traffic 50/50 by visit, hold the ad and traffic source constant, and run until the sample is large enough to trust. I wouldn't stop early on a promising result.
+
+**Downstream quality metric:** the share of comparison starts that go on to the next step after submitting (in a real product, viewing options or continuing to an insurer). A variation could raise starts simply by making step one easier, but if the extra starts are casual or accidental, they'd show up as a lower continuation rate. Tracking both tells us whether we're attracting more interested visitors, not just more clicks.
+
+This is a proposal, not evidence of a lift. Nothing here has been tested with real traffic.
+
+## Task 2: reference ideas and page roles
+
+**Two ideas adapted**
+
+1. **Lemonade: the centered hero.** One headline, one short line, one CTA, and open space, with an illustration in the quiet area. It suits drivers aged 35-65 who find insurance shopping confusing: one clear thing to read and one clear thing to click. I didn't copy their illustration style, colors, serif type, or press-logo strip.
+2. **Corgi: highlighting one phrase in the headline.** On Corgi's homepage, a single phrase in the headline is set apart in a contrasting color. I highlighted "clearer" in teal. A wary shopper scans quickly, and the highlighted word signals what ClearLane is about before they read the rest. I didn't copy their italic type, orange color, or mascot.
+
+**How the homepage and landing page differ**
+
+- **Homepage:** For visitors who don't know ClearLane yet, it explains the service, shows how it works, lets them explore coverage types, and answers common questions.
+- **Landing page:** For visitors arriving from the ad "Compare auto insurance options for your age." They've already decided to look, so the page is focused on one action: choose an age range, enter a ZIP, and start. Explanations support the form instead of competing with it.
+
+## Verification notes
+
+- Checked all three pages at about 375px and 1440px for horizontal scrolling, image sizing, and layout.
+- Keyboard: Tabbed through every page. Focus rings are visible. The mobile menu opens and closes with the keyboard, including Escape. The FAQ and coverage explorer work by keyboard.
+- Attribution: with `utm_source`, `utm_campaign`, and `click_id` in the URL, every CTA and nav link on all three pages carries them, and they appear in the mock submission payload and in the events.
+- Events: `age_selected` fires on selection. `comparison_started` fires only after a successful mock submit, not for validation failures or request errors.
+- Forms: ZIP keeps leading zeros (`02134`), shows clear errors, and a double click or repeated Enter during the request sends one submission.
+- Article: About 577 words, seven headed sections, a linked table of contents, and unique title and description.
+- `npm run build` and `npm run lint` pass.
+
 ## How to trigger the mock error
-- Enter the ZIP code `00000` - this will error out the first time, and then if you try that ZIP code again, it will succeed.
-- You can use this test URL
-    - `/landing?utm_source=google&utm_campaign=fall&click_id=abc123`
+
+Enter ZIP code `00000`. The first submit fails with a recoverable error and keeps your answers. Click "Try again" and it succeeds. The next `00000` fails once again.
+
+Events and the mock submission payload print to the browser console (open DevTools).
+
 ## AI usage and verification
-- 
+
+I paired with Claude (claude.ai) throughout. I typed the code myself, asked questions, and changed things I disagreed with. Claude explained concepts (URL params, state handling, the double-click guard), proposed code and reviewed what I wrote, helped debug (Tailwind theme setup, folder layout), and drafted the article, FAQ, and coverage copy, which I reviewed and edited.
+
+How I verified: I ran the param helper against test URLs, checked link addresses on hover, watched the console for event timing, hammered the submit button to test the guard, ran build and lint, did manual checks at 375px and 1440px, checked the keyboard flow, and counted the article's words. I also opened the reference sites myself and wrote only what I saw.
+
 ## Time spent
+
 - Task 1: 2.5 hours
 - Task 2: 2.5 hours
-- Task 3: 
-## Known Limitations and next steps
-- 
-## Additional notes and decisions
+- Task 3: 1 hour
+- Verification and README: 15 minutes
+- **Total: 6 hours, 15 minutes**
 
-### Decisions so far
-- Three age ranges (35-44, 45-54, 55-65) to match the 35-65 audience (outside ages are a known limitation)
-- 00000 fails once, then succeeds on retry
-- Events carry the age range and attribution, never the ZIP
-- Events log to the console through one `track()` function
-- 
+## Known limitations and next steps
 
-### Attribution
-- Params travel in the URL through one allow-listed helper and one shared link component
-- Limitation: bare addresses lose them, and `sessionStorage` is the next step
+**Limitations**
 
-### Buttons
-- Shared CSS classes instead of a component, because CTAs are links and buttons need the same look.
+- Campaign params live only in the URL, so someone who types a bare address loses them.
+- Age ranges cover 35-65 only (matching the stated audience). Visitors outside that range have no option.
+- The submission and analytics are mocks: events print to the console, and nothing is stored.
+- The mobile menu doesn't trap focus or return focus to its button when closed.
+- No automated tests; verification was manual.
+- Only one article exists; the other cards are labeled previews.
 
-### AI Usage
-- I paired with Claude. I typed the code, questioned and changed things, and verified by running the helper against test URLs and checking link addresses on hover.
+**Next steps**
 
-### Testing
-- For testing, you can use the following URL to show that the app tracks all 3 params (`utm_source`, `utm_campaign`, and `click_id`)
-- /landing?utm_source=google&utm_campaign=fall&click_id=abc123
+- Persist the params in `sessionStorage` on first landing.
+- Add a fallback for ages outside 35-65.
+- Unit tests for the param helper and form states.
+- Real analytics events and an A/B test harness.
+- A full-bleed hero illustration, and privacy and terms pages.
+- For mobile (and possibly desktop), put in a button that lets users scroll all the way back up to the top in one click, rather than needing to scroll up manually.
+- Smooth open and close transitions on the accordion.
+- For mobile, I'd like to either have the mobile header (when it's dropped down) to not push the content down, but rather hover over it, or better yet, make the mobile dropdown its own page that comes into view (either from the a side or from the top)
 
-### TIME
-4.5 hours into Task 2
+## Design decisions
+
+- Warm white, navy, and teal as suggested, with the palette in the Tailwind theme.
+- Shared CSS classes for buttons, since CTAs are links and buttons need the same look. Components only where there's logic or structure to share: `AttributedLink`, `SiteHeader`, `SiteFooter`, `FaqList`, `StepList`, `ArticleCard`, `CoverageExplorer`.
+- Params travel through one allow-listed helper (`utm_source`, `utm_campaign`, `click_id`) and one shared link component.
+- Events go through one `track()` function and never include the ZIP.

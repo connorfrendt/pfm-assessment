@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import AttributedLink from "@/app/src/components/AttributedLink";
 import SiteHeader from "@/app/src/components/SiteHeader";
 import StepList from "@/app/src/components/StepList";
+import CoverageExplorer from "@/app/src/components/CoverageExplorer";
 
 export const metadata: Metadata = {
     title: "ClearLane Auto | Compare auto insurance options",
@@ -64,6 +65,14 @@ export default function Home() {
                 <section id="how-it-works" aria-labelledby="how-heading" className="mt-20 scroll-mt-6">
                     <h2 id="how-heading" className="text-2xl font-bold sm:text-3xl">How it works</h2>
                     <StepList steps={STEPS} />
+                </section>
+
+                <section aria-labelledby="coverage-heading" className="mt-20">
+                    <h2 id="coverage-heading" className="text-2xl font-bold sm:text-3xl">Explore coverage</h2>
+                    <p className="mt-2 max-2-2xl text-muted">
+                        Policies are built from a few common types of coverage. Pick one to see how it differs.
+                    </p>
+                    <CoverageExplorer />
                 </section>
             </main>
         </>

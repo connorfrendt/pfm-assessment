@@ -52,4 +52,4 @@
 - /landing?utm_source=google&utm_campaign=fall&click_id=abc123
 
 ### TIME
-2 hours, 5 minutes so far on Task 1
+3 hours, 40 minutes so far on Task 1 into Task 2

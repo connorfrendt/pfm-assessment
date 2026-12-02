@@ -2,12 +2,7 @@
 
 import { useEffect, useState } from "react";
 import AttributedLink from "@/app/src/components/AttributedLink";
-
-const NAV_LINKS = [
-    { href: "/", label: "Home" },
-    { href: "/landing", label: "Compare" },
-    { href: "/blog/what-affects-your-car-insurance-rate", label: "Blog" },
-];
+import { NAV_LINKS } from "@/app/src/lib/navLinks";
 
 const linkClass = "rounded font-semibold text-ink hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 

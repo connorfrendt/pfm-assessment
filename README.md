@@ -34,12 +34,15 @@ I looked at the reference page (allianceautocoverage.com/age-1) on Nov 30, 2026 
 
 1. **Change the age freely, with the previous choice kept.**
    - Friction: on the reference page, I couldn't find a way to change my age after selecting it and continuing. That's frustrating after a mis-tap, or when someone is shopping for another driver.
+   - What I built: a "Change age" button on the ZIP step that keeps the earlier selection highlighted.
    - Expected effect: Fewer visitors abandon after a wrong selection, which should raise the share who reach a successful comparison start.
 2. **A clear way back to the rest of the site.**
    - Friction: I didn't find a way back to the age page once I'd moved to the reference site's home page.
+   - What I built: the wordmark in the landing page header links back to the homepage, and every internal link carries the campaign params.
    - Expected effect: Visitors who aren't ready can explore and return, and a visitor who is ready always has the next step in view. This should reduce exits at the first step.
 3. **Explain why we ask for age and ZIP.**
    - Friction: I didn't see an explanation next to the age or ZIP question on the reference page. A wary visitor may not know why the information is needed.
+   - What I built: a short note under the headline explaining that rates vary by age and location, plus an FAQ answer about why we ask.
    - Expected effect: More trust at the ZIP step, so fewer visitors abandon there.
 
 **How I would test it:** an A/B test of the reference-style page against this variation. Randomly split the same ad traffic 50/50 by visit, hold the ad and traffic source constant, and run until the sample is large enough to trust. I wouldn't stop early on a promising result.
